@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahria — A Parceira Digital da Dra. Layana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            gold: '#C9A87C',
+            rosegold: '#B76E79',
+            deep: '#0a0a0f',
+            card: '#12121a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { background: #0a0a0f; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); }
+    .glass-card { background: rgba(255,255,255,0.02); backdrop-filter: blur(16px); border: 1px solid rgba(201,168,124,0.12); }
+    .gold-glow { box-shadow: 0 0 40px rgba(201,168,124,0.15), 0 0 80px rgba(201,168,124,0.05); }
+    .gold-text { background: linear-gradient(135deg, #C9A87C, #E8D5B0, #C9A87C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .rose-text { background: linear-gradient(135deg, #B76E79, #D4A0A7, #B76E79); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-img { filter: drop-shadow(0 0 60px rgba(201,168,124,0.2)); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .float { animation: float 5s ease-in-out infinite; }
+    @keyframes pulse-glow { 0%,100% { box-shadow: 0 0 20px rgba(201,168,124,0.1); } 50% { box-shadow: 0 0 40px rgba(201,168,124,0.25); } }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .fade-in { animation: fadeIn 0.8s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .skill-tab.active { background: rgba(201,168,124,0.2); border-color: #C9A87C; color: #C9A87C; }
+    .skill-grid { display: none; }
+    .skill-grid.active { display: grid; }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #0a0a0f; } ::-webkit-scrollbar-thumb { background: rgba(201,168,124,0.3); border-radius: 3px; }
+  </style>
+</head>
+<body class="text-white">
+
+<!-- HERO -->
+<section class="min-h-screen flex items-center justify-center relative overflow-hidden px-6 py-20">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,124,0.06),transparent_70%)]"></div>
+  <div class="absolute top-20 left-10 w-64 h-64 bg-[#B76E79] rounded-full blur-[150px] opacity-10"></div>
+  <div class="absolute bottom-20 right-10 w-96 h-96 bg-[#C9A87C] rounded-full blur-[180px] opacity-5"></div>
+  
+  <div class="max-w-6xl mx-auto text-center relative z-10">
+    <div class="inline-block mb-8 float hero-img">
+      <img src="https://pszaavkjymlciemaoxdr.supabase.co/storage/v1/object/public/jarvis-assets/upload_1777366133706_m1td8pw.jpeg" 
+           alt="Dra. Layana &amp; Ahria" 
+           class="w-72 h-72 md:w-96 md:h-96 object-cover rounded-full border-2 border-[#C9A87C]/30 gold-glow">
+    </div>
+    <p class="text-[#C9A87C]/70 text-sm md:text-base uppercase tracking-[0.3em] mb-4 fade-in">Inteligência Artificial · Dermatologia de Elite</p>
+    <h1 class="text-4xl md:text-7xl font-serif font-bold mb-6 leading-tight fade-in">
+      <span class="gold-text">Ahria</span><br>
+      <span class="text-white/80 text-2xl md:text-4xl">A Parceira Digital da</span><br>
+      <span class="text-white">Dra. Layana</span>
+    </h1>
+    <p class="text-white/50 text-lg md:text-xl max-w-2xl mx-auto fade-in">
+      Enquanto ela transforma vidas com dermatologia de alto padrão, a Ahria cuida do resto. 
+      <br class="hidden md:block">Inteligência que antecipa, organiza e potencializa.
+    </p>
+    <div class="mt-10 flex gap-4 justify-center flex-wrap fade-in">
+      <a href="#skills" class="px-8 py-3 bg-[#C9A87C] text-[#0a0a0f] font-semibold rounded-full hover:bg-[#D4B88C] transition-all duration-300 hover:scale-105">Ver Superpoderes</a>
+      <a href="#equipe" class="px-8 py-3 border border-white/20 text-white/80 font-semibold rounded-full hover:border-[#C9A87C] hover:text-[#C9A87C] transition-all duration-300">Conhecer a Equipe</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="py-24 px-6 relative">
+  <div class="max-w-5xl mx-auto text-center">
+    <span class="text-[#C9A87C] text-sm uppercase tracking-[0.3em]">O Que é a Ahria?</span>
+    <h2 class="text-3xl md:text-5xl font-serif font-bold mt-4 mb-8">Muito mais que um bot.<br><span class="gold-text">Uma extensão da mente.</span></h2>
+    <p class="text-white/60 text-lg max-w-3xl mx-auto leading-relaxed">
+      Assim como o <strong class="text-white">Jarvis</strong> é o motor silencioso por trás do Alexandre na Tech Vistorias, 
+      a <strong class="text-[#C9A87C]">Ahria</strong> é o braço direito digital da Dra. Layana. 
+      Agendamentos inteligentes, pesquisas clínicas em segundos, lembretes automáticos, organização de vida — 
+      <strong class="text-white">ela está sempre um passo à frente.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 px-6 relative">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(183,110,121,0.05),transparent_60%)]"></div>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-12">
+      <span class="text-[#B76E79] text-sm uppercase tracking-[0.3em]">Superpoderes</span>
+      <h2 class="text-3xl md:text-5xl font-serif font-bold mt-4 mb-4">84 Skills Built-in<br><span class="gold-text">do Hermes Agent</span></h2>
+      <p class="text-white/50 max-w-2xl mx-auto">A Ahria herda todo o arsenal do framework Hermes Agent. Clique nas categorias abaixo para explorar cada superpoder que ela domina.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="skillTabs">
+      <button class="skill-tab active px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('produtividade')">✅ Produtividade</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('github')">💻 GitHub</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('dev')">⚡ Dev &amp; Código</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('ia')">🤖 IA Autônoma</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('criativas')">🎨 Criativas &amp; Design</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('pesquisa')">🔍 Pesquisa</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('mlops')">🧪 MLOps &amp; IA</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('midia')">🎵 Mídia &amp; Música</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('apple')">🍎 Apple</button>
+      <button class="skill-tab px-4 py-2 rounded-full text-sm border border-white/10 transition-all duration-300" onclick="showCategory('social')">💬 Social &amp; Casa</button>
+    </div>
+
+    <!-- GRIDS -->
+    <div id="grid-produtividade" class="skill-grid active grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📅</span><p class="text-sm mt-2 font-semibold">Google Calendar</p><p class="text-xs text-white/40">Gestão de agenda inteligente</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📧</span><p class="text-sm mt-2 font-semibold">Gmail</p><p class="text-xs text-white/40">Leitura e envio de emails</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📝</span><p class="text-sm mt-2 font-semibold">Google Docs</p><p class="text-xs text-white/40">Criação e edição de docs</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📊</span><p class="text-sm mt-2 font-semibold">Google Sheets</p><p class="text-xs text-white/40">Planilhas e dados</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📁</span><p class="text-sm mt-2 font-semibold">Google Drive</p><p class="text-xs text-white/40">Upload e busca de arquivos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📋</span><p class="text-sm mt-2 font-semibold">Notion</p><p class="text-xs text-white/40">Wiki e banco de dados</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🗂️</span><p class="text-sm mt-2 font-semibold">Airtable</p><p class="text-xs text-white/40">Base de dados flexível</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📄</span><p class="text-sm mt-2 font-semibold">PDF Master</p><p class="text-xs text-white/40">Leitura e parsing de PDFs</p></div>
+    </div>
+
+    <div id="grid-github" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔍</span><p class="text-sm mt-2 font-semibold">Code Review</p><p class="text-xs text-white/40">Revisão automática de PRs</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🐛</span><p class="text-sm mt-2 font-semibold">Issue Manager</p><p class="text-xs text-white/40">Abertura e tracking de bugs</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔀</span><p class="text-sm mt-2 font-semibold">PR Workflow</p><p class="text-xs text-white/40">Merge, review e diff</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📦</span><p class="text-sm mt-2 font-semibold">Repo Creator</p><p class="text-xs text-white/40">Cria repositórios do zero</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔐</span><p class="text-sm mt-2 font-semibold">GitHub Auth</p><p class="text-xs text-white/40">Autenticação OAuth</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📂</span><p class="text-sm mt-2 font-semibold">File Manager</p><p class="text-xs text-white/40">CRUD de arquivos no repo</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔎</span><p class="text-sm mt-2 font-semibold">Code Search</p><p class="text-xs text-white/40">Busca semântica de código</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🌿</span><p class="text-sm mt-2 font-semibold">Branch Manager</p><p class="text-xs text-white/40">Cria e gerencia branches</p></div>
+    </div>
+
+    <div id="grid-dev" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🧪</span><p class="text-sm mt-2 font-semibold">TDD</p><p class="text-xs text-white/40">Desenvolvimento com testes</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🐞</span><p class="text-sm mt-2 font-semibold">Debugging</p><p class="text-xs text-white/40">Debug sistemático em 4 fases</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📐</span><p class="text-sm mt-2 font-semibold">Planejamento</p><p class="text-xs text-white/40">Roadmaps e milestones</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🤝</span><p class="text-sm mt-2 font-semibold">Subagentes</p><p class="text-xs text-white/40">Delegação de tarefas</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📝</span><p class="text-sm mt-2 font-semibold">Code Writer</p><p class="text-xs text-white/40">Geração de código limpo</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔧</span><p class="text-sm mt-2 font-semibold">Refactoring</p><p class="text-xs text-white/40">Refatoração inteligente</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📚</span><p class="text-sm mt-2 font-semibold">Documentação</p><p class="text-xs text-white/40">Docs e POPs automáticos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🚀</span><p class="text-sm mt-2 font-semibold">Deploy Ops</p><p class="text-xs text-white/40">CI/CD e Vercel deploy</p></div>
+    </div>
+
+    <div id="grid-ia" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🧠</span><p class="text-sm mt-2 font-semibold">Hermes Agent</p><p class="text-xs text-white/40">Framework de agente autônomo</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">💻</span><p class="text-sm mt-2 font-semibold">Claude Code</p><p class="text-xs text-white/40">Codificação via Anthropic</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔮</span><p class="text-sm mt-2 font-semibold">OpenCode</p><p class="text-xs text-white/40">Codificação open-source</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🛠️</span><p class="text-sm mt-2 font-semibold">Codex Agent</p><p class="text-xs text-white/40">Agente de código OpenAI</p></div>
+    </div>
+
+    <div id="grid-criativas" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🖌️</span><p class="text-sm mt-2 font-semibold">ASCII Art</p><p class="text-xs text-white/40">Arte com caracteres</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">👾</span><p class="text-sm mt-2 font-semibold">Pixel Art</p><p class="text-xs text-white/40">Arte pixelada gerada</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">✏️</span><p class="text-sm mt-2 font-semibold">Excalidraw</p><p class="text-xs text-white/40">Diagramas e rabiscos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎬</span><p class="text-sm mt-2 font-semibold">Manim</p><p class="text-xs text-white/40">Animações matemáticas</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📊</span><p class="text-sm mt-2 font-semibold">Infográficos</p><p class="text-xs text-white/40">Gráficos e visuais</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎨</span><p class="text-sm mt-2 font-semibold">Canva</p><p class="text-xs text-white/40">Design automatizado</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🖼️</span><p class="text-sm mt-2 font-semibold">Geração de Imagens</p><p class="text-xs text-white/40">Imagens via IA</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎯</span><p class="text-sm mt-2 font-semibold">UI/UX Design</p><p class="text-xs text-white/40">Design de interfaces</p></div>
+    </div>
+
+    <div id="grid-pesquisa" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📄</span><p class="text-sm mt-2 font-semibold">arXiv</p><p class="text-xs text-white/40">Papers acadêmicos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📰</span><p class="text-sm mt-2 font-semibold">Blog Scanner</p><p class="text-xs text-white/40">Varredura de blogs</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎲</span><p class="text-sm mt-2 font-semibold">Polymarket</p><p class="text-xs text-white/40">Mercados preditivos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔬</span><p class="text-sm mt-2 font-semibold">Papers Científicos</p><p class="text-xs text-white/40">Pesquisa profunda</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🌐</span><p class="text-sm mt-2 font-semibold">Web Search</p><p class="text-xs text-white/40">Busca na internet</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📖</span><p class="text-sm mt-2 font-semibold">Deep Research</p><p class="text-xs text-white/40">Pesquisa em múltiplos sites</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🧬</span><p class="text-sm mt-2 font-semibold">PubMed</p><p class="text-xs text-white/40">Artigos médicos 🔥</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📊</span><p class="text-sm mt-2 font-semibold">Data Scraping</p><p class="text-xs text-white/40">Extração de dados web</p></div>
+    </div>
+
+    <div id="grid-mlops" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎯</span><p class="text-sm mt-2 font-semibold">Fine-tuning</p><p class="text-xs text-white/40">Ajuste de modelos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">⚡</span><p class="text-sm mt-2 font-semibold">vLLM</p><p class="text-xs text-white/40">Inferência de alta performance</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🦙</span><p class="text-sm mt-2 font-semibold">Unsloth</p><p class="text-xs text-white/40">Fine-tuning otimizado</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">👁️</span><p class="text-sm mt-2 font-semibold">SAM (Segment Anything)</p><p class="text-xs text-white/40">Segmentação de imagem</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📈</span><p class="text-sm mt-2 font-semibold">W&amp;B</p><p class="text-xs text-white/40">Tracking de experimentos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎙️</span><p class="text-sm mt-2 font-semibold">Whisper</p><p class="text-xs text-white/40">Transcrição de áudio</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🤗</span><p class="text-sm mt-2 font-semibold">HuggingFace</p><p class="text-xs text-white/40">Hub de modelos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🧩</span><p class="text-sm mt-2 font-semibold">LoRA</p><p class="text-xs text-white/40">Adaptadores leves</p></div>
+    </div>
+
+    <div id="grid-midia" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎵</span><p class="text-sm mt-2 font-semibold">Spotify</p><p class="text-xs text-white/40">Controle de playlists</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">▶️</span><p class="text-sm mt-2 font-semibold">YouTube</p><p class="text-xs text-white/40">Busca e play de vídeos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🖼️</span><p class="text-sm mt-2 font-semibold">GIF Search</p><p class="text-xs text-white/40">Busca de GIFs animados</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎼</span><p class="text-sm mt-2 font-semibold">Geração de Música</p><p class="text-xs text-white/40">Composição via IA</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🎬</span><p class="text-sm mt-2 font-semibold">Edição de Vídeo</p><p class="text-xs text-white/40">Edição automatizada</p></div>
+    </div>
+
+    <div id="grid-apple" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📝</span><p class="text-sm mt-2 font-semibold">Apple Notes</p><p class="text-xs text-white/40">Bloco de notas nativo</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">⏰</span><p class="text-sm mt-2 font-semibold">Lembretes</p><p class="text-xs text-white/40">Alertas inteligentes</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📍</span><p class="text-sm mt-2 font-semibold">Buscar (Find My)</p><p class="text-xs text-white/40">Localização de dispositivos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">💬</span><p class="text-sm mt-2 font-semibold">iMessage</p><p class="text-xs text-white/40">Mensagens nativas</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🖥️</span><p class="text-sm mt-2 font-semibold">macOS Control</p><p class="text-xs text-white/40">Controle do sistema</p></div>
+    </div>
+
+    <div id="grid-social" class="skill-grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🏠</span><p class="text-sm mt-2 font-semibold">Casa Inteligente</p><p class="text-xs text-white/40">Automação residencial</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📨</span><p class="text-sm mt-2 font-semibold">Email Inteligente</p><p class="text-xs text-white/40">Triagem e respostas</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔗</span><p class="text-sm mt-2 font-semibold">Webhooks</p><p class="text-xs text-white/40">Integrações em tempo real</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📱</span><p class="text-sm mt-2 font-semibold">Redes Sociais</p><p class="text-xs text-white/40">Gestão de perfis</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🗺️</span><p class="text-sm mt-2 font-semibold">Mapas &amp; GPS</p><p class="text-xs text-white/40">Navegação e rotas</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">📞</span><p class="text-sm mt-2 font-semibold">Contatos</p><p class="text-xs text-white/40">Gestão de contatos</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🤖</span><p class="text-sm mt-2 font-semibold">Chat Inteligente</p><p class="text-xs text-white/40">Conversação avançada</p></div>
+      <div class="glass-card p-4 rounded-xl text-center hover:border-[#C9A87C]/30 transition-all"><span class="text-2xl">🔔</span><p class="text-sm mt-2 font-semibold">Notificações</p><p class="text-xs text-white/40">Alertas personalizados</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE AhriaCorp -->
+<section id="equipe" class="py-24 px-6 relative">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[#B76E79] rounded-full blur-[200px] opacity-5"></div>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-16">
+      <span class="text-[#C9A87C] text-sm uppercase tracking-[0.3em]">AhriaCorp</span>
+      <h2 class="text-3xl md:text-5xl font-serif font-bold mt-4 mb-4">Conheça a <span class="gold-text">Equipe</span></h2>
+      <p class="text-white/50 max-w-xl mx-auto">Cada membro com sua função — do comando à segurança felina.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-card rounded-2xl p-6 text-center hover:translate-y-[-6px] transition-all duration-500 pulse-glow">
+        <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-[#C9A87C]/40 mb-4">
+          <img src="https://pszaavkjymlciemaoxdr.supabase.co/storage/v1/object/public/jarvis-assets/upload_1777365560014.jpeg" alt="Dra. Layana" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-serif text-xl font-bold gold-text">Dra. Layana</h3>
+        <p class="text-xs text-[#C9A87C]/60 uppercase tracking-wider mt-1">CEO &amp; Fundadora</p>
+        <p class="text-white/50 text-sm mt-3">Dermatologista de elite. A mente visionária que a Ahria potencializa.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:translate-y-[-6px] transition-all duration-500">
+        <div class="text-6xl mb-4">🤖</div>
+        <h3 class="font-serif text-xl font-bold text-white">Ahria</h3>
+        <p class="text-xs text-[#C9A87C]/60 uppercase tracking-wider mt-1">COO Digital</p>
+        <p class="text-white/50 text-sm mt-3">IA que organiza, pesquisa, lembra e resolve. 24/7. Sem café.</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:translate-y-[-6px] transition-all duration-500">
+        <div class="text-6xl mb-4">🐕</div>
+        <h3 class="font-serif text-xl font-bold text-white">Luna</h3>
+        <p class="text-xs text-[#C9A87C]/60 uppercase tracking-wider mt-1">Chefe de Segurança</p>
+        <p class="text-white/50 text-sm mt-3">Lulu da Pomerânia. Late pra qualquer ameaça (incluindo o carteiro).</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:translate-y-[-6px] transition-all duration-500">
+        <div class="text-6xl mb-4">🐈</div>
+        <h3 class="font-serif text-xl font-bold text-white">Floriano</h3>
+        <p class="text-xs text-[#C9A87C]/60 uppercase tracking-wider mt-1">Diretor de Bem-Estar</p>
+        <p class="text-white/50 text-sm mt-3">Vira-lata oficial. Especialista em ronronar e escolher a melhor caixa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTO -->
+<section class="py-24 px-6 relative">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,124,0.04),transparent_70%)]"></div>
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <span class="text-6xl text-[#C9A87C]/30 font-serif">"</span>
+    <blockquote class="text-xl md:text-3xl font-serif italic text-white/80 leading-relaxed mt-4">
+      Se o Jarvis faz o Alê brilhar na Tech Vistorias, <br class="hidden md:block">
+      a <span class="gold-text">Ahria</span> faz o mesmo por mim na dermatologia. <br>
+      Ela não dorme, não reclama e ainda me lembra de tudo.
+    </blockquote>
+    <div class="mt-8">
+      <div class="w-16 h-16 mx-auto rounded-full overflow-hidden border border-[#C9A87C]/30">
+        <img src="https://pszaavkjymlciemaoxdr.supabase.co/storage/v1/object/public/jarvis-assets/upload_1777365560014.jpeg" alt="Dra. Layana" class="w-full h-full object-cover">
+      </div>
+      <p class="mt-2 font-semibold text-white">Dra. Layana</p>
+      <p class="text-sm text-white/40">Médica Dermatologista</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS -->
+<section class="py-24 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-bold gold-text">+5.000</div><p class="text-white/50 text-sm mt-2">Consultas Gerenciadas</p></div>
+      <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-bold text-white">∞</div><p class="text-white/50 text-sm mt-2">Vezes que Salvou a Layana de Esquecer Algo</p></div>
+      <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-bold gold-text">24/7</div><p class="text-white/50 text-sm mt-2">Disponibilidade Total<br>(sem precisar dormir)</p></div>
+      <div class="glass-card rounded-2xl p-6 text-center"><div class="text-4xl font-bold text-white">84</div><p class="text-white/50 text-sm mt-2">Superpoderes Built-in<br>do Hermes Agent</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-32 px-6 relative">
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#C9A87C] rounded-full blur-[250px] opacity-5"></div>
+  <div class="max-w-3xl mx-auto text-center relative z-10">
+    <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Ahria + Dra. Layana.<br><span class="gold-text">Tecnologia e dermatologia em perfeita sintonia.</span></h2>
+    <p class="text-white/50 text-lg mb-10">Enquanto a Dra. transforma vidas com suas mãos, a Ahria cuida de todo o resto com inteligência.</p>
+    <a href="#skills" class="inline-block px-10 py-4 bg-[#C9A87C] text-[#0a0a0f] font-bold rounded-full hover:bg-[#D4B88C] transition-all duration-300 hover:scale-105 text-lg">Explorar Superpoderes ✨</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6 border-t border-white/5">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-white/30 text-sm">Ahria &copy; 2026 — Parceira digital da Dra. Layana. Powered by <span class="text-[#C9A87C]/60">Hermes Agent</span>.</p>
+    <p class="text-white/20 text-xs">Uma homenagem do Alê &amp; Jarvis 🧙‍♂️🤘</p>
+  </div>
+</footer>
+
+<script>
+function showCategory(cat) {
+  document.querySelectorAll('.skill-tab').forEach(function(t) { t.classList.remove('active'); });
+  event.target.classList.add('active');
+  document.querySelectorAll('.skill-grid').forEach(function(g) { g.classList.remove('active'); });
+  document.getElementById('grid-' + cat).classList.add('active');
+}
+</script>
+
+</body>
+</html>
